@@ -1,0 +1,114 @@
+# The training configuration of the released checkpoints: the gated encoder (width 136, 12 rounds over
+# 4 weight sets), 40 000 steps at batch 2 (100 epochs over 800 training instances, epoch order), 1 000
+# warm-up steps and a learning rate of 2e-4 decaying to 3e-5. The seed (train.seed) and the device are set
+# per run with --seed and --device. config_hash of this file: fbab636c47e8.
+controller:
+  a_max: 4
+  dual_fixing: false
+  entry_level: top
+  joint_check: true
+  lns_confidence: ''
+  lns_reveal_policy: ''
+  lp_period: 4
+  lp_reduction_threshold: 0.25
+  lp_schedule: every_block
+  lp_time_limit: 1.0
+  lp_witness_min_fixed_frac: 0.0
+  lp_witness_period: 1
+  m_stop_frac: 0.2
+  m_stop_min: 8
+  parallel_trajectories: 1
+  posthoc_repair: false
+  proposal:
+    admissible_filter: true
+    allocation: linear
+    block_cap_abs: 16
+    block_cap_frac: 0.02
+    confidence: top_prob
+    cover_decisions: 0
+    cover_max_support: 3
+    guidance_clip: 5.0
+    guidance_eta: 0.0
+    guidance_signal: reduced_cost
+    gumbel_scale: 0.3
+    in_block_propagation: true
+    n_levels: 32
+    prior_eps: 1.0e-06
+    prior_rho: 0.05
+    reveal_policy: fixed_confidence
+    source: model
+    temperature: 1.0
+  r_max: 4
+  remask_neighbourhood: 8
+  remask_policy: conflict
+  residual_warm_start: true
+diffusion:
+  K: 64
+  hybrid_lambda: 0.01
+  level_law: uniform
+  loss_weighting: nelbo
+  schedule: linear
+  stratified_levels: true
+  time_conditioning: false
+eval:
+  budgets_s:
+  - 10.0
+  - 60.0
+  decode_seeds:
+  - 0
+  - 1
+  device: cuda
+  max_instances: 100
+  scip_emphasis: default
+  scip_threads: 1
+  split: test
+model:
+  attn_heads: 4
+  attn_layers: 0
+  dropout: 0.0
+  dynamic_row_features: true
+  encoder: gated
+  ffn_mult: 4
+  gated_blocks: 4
+  head_hidden: 128
+  hidden: 136
+  layers: 12
+  lp_features: true
+  propagate_training_states: false
+  train_state_dual_fixing: false
+  train_state_implied_visible: false
+  use_global: false
+name: cgmde_recipeA
+notes: ''
+outer:
+  delta_obj: unit
+  first_attempt_share: 0.5
+  lns: true
+  lns_attempt_share: 0.25
+  max_nonimproving_rounds: 200
+  max_rounds: 0
+  neighbourhood_frac: 0.2
+  neighbourhood_growth: 1.5
+  neighbourhood_policy: confidence
+  restart_every: 5
+  solver_init_frac: 0.0
+  stagnation_time_frac: 0.25
+train:
+  batch_nnz_cap: 4000000
+  device: cuda
+  ema_frac: 0.05
+  grad_checkpoint: false
+  grad_clip: 1.0
+  instance_order: epoch
+  lr: 0.0002
+  lr_final: 3.0e-05
+  max_batch_instances: 2
+  pool_beta: 20.0
+  pool_rho: 0.0
+  seed: 0
+  steps: 40000
+  val_budget_s: 0.0
+  val_every: 1000
+  val_instances: 20
+  warmup_steps: 1000
+  weight_decay: 0.01

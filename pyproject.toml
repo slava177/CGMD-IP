@@ -1,0 +1,13 @@
+[project]
+name = "cgmde"
+version = "0.1.0"
+description = "CGMD-IP: constraint-guided masked diffusion for integer programming (Ecole 0.8.2 / SCIP 10.0)"
+license = "MIT"
+requires-python = ">=3.12"
+
+[tool.setuptools]
+packages = { find = { include = ["cgmde*"] } }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

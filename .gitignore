@@ -1,0 +1,14 @@
+# the environment built by scripts/build_env.sh
+/env/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# datasets, solution pools, trained runs and result rows
+/data/
+/runs/
+/results/
+
+# scratch
+.tmp-*
